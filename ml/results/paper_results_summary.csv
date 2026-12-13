@@ -1,0 +1,8 @@
+metric,value
+Mean Accuracy (group-aware CV),81.25% (± 3.21)
+Mean Balanced Accuracy (group-aware CV),61.62% (± 5.09)
+Mean Macro F1 (group-aware CV),61.49%
+Held-out Fold Accuracy,82.76%
+Held-out Fold Balanced Accuracy,64.65%
+Held-out Fold Matthews Correlation Coefficient,0.7208
+Held-out Fold Cohen's Kappa,0.7178

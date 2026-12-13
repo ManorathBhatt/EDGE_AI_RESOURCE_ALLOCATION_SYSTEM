@@ -1,0 +1,73 @@
+<?xml version="1.0"?>
+<edge_datacenters>
+
+	<datacenter name="dc1">
+		<periphery>true</periphery>
+		<idleConsumption>80</idleConsumption>
+		<maxConsumption>180</maxConsumption>
+		<isOrchestrator>false</isOrchestrator>
+		<location><x_pos>30</x_pos><y_pos>30</y_pos></location>
+		<cores>4</cores>
+		<mips>20000</mips>
+		<ram>8000</ram>
+		<storage>100000</storage>
+	</datacenter>
+
+	<datacenter name="dc2">
+		<periphery>true</periphery>
+		<idleConsumption>90</idleConsumption>
+		<maxConsumption>200</maxConsumption>
+		<isOrchestrator>false</isOrchestrator>
+		<location><x_pos>170</x_pos><y_pos>30</y_pos></location>
+		<cores>6</cores>
+		<mips>30000</mips>
+		<ram>12000</ram>
+		<storage>150000</storage>
+	</datacenter>
+
+	<datacenter name="dc3">
+		<periphery>true</periphery>
+		<idleConsumption>100</idleConsumption>
+		<maxConsumption>250</maxConsumption>
+		<isOrchestrator>false</isOrchestrator>
+		<location><x_pos>100</x_pos><y_pos>100</y_pos></location>
+		<cores>8</cores>
+		<mips>40000</mips>
+		<ram>16000</ram>
+		<storage>200000</storage>
+	</datacenter>
+
+	<datacenter name="dc4">
+		<periphery>true</periphery>
+		<idleConsumption>120</idleConsumption>
+		<maxConsumption>300</maxConsumption>
+		<isOrchestrator>false</isOrchestrator>
+		<location><x_pos>30</x_pos><y_pos>170</y_pos></location>
+		<cores>10</cores>
+		<mips>50000</mips>
+		<ram>24000</ram>
+		<storage>250000</storage>
+	</datacenter>
+
+	<datacenter name="dc5">
+		<periphery>true</periphery>
+		<idleConsumption>140</idleConsumption>
+		<maxConsumption>350</maxConsumption>
+		<isOrchestrator>false</isOrchestrator>
+		<location><x_pos>170</x_pos><y_pos>170</y_pos></location>
+		<cores>12</cores>
+		<mips>60000</mips>
+		<ram>32000</ram>
+		<storage>300000</storage>
+	</datacenter>
+
+	<network_links>
+		<link><from>dc1</from><to>dc2</to></link>
+		<link><from>dc1</from><to>dc3</to></link>
+		<link><from>dc2</from><to>dc3</to></link>
+		<link><from>dc3</from><to>dc4</to></link>
+		<link><from>dc3</from><to>dc5</to></link>
+		<link><from>dc4</from><to>dc5</to></link>
+	</network_links>
+
+</edge_datacenters>

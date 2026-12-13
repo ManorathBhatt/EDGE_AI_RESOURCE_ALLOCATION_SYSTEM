@@ -1,0 +1,2 @@
+n_estimators,max_samples,max_features,estimator__max_depth,estimator__class_weight,bootstrap
+500,1.0,0.5,20,,False
