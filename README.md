@@ -37,15 +37,18 @@ ml/visualize_results.py ──► ml/results/ (figures + metrics tables)
 
 ## Results
 
-**Five models, single train/test split** (as reported in the paper):
+**Model comparison — single stratified 80/20 split, 87 held-out scenarios, all 30 features:**
 
 | Model | Accuracy | Precision | Recall | F1 | Balanced acc. |
 |---|---|---|---|---|---|
-| **Bagging** | **80.46** | 80.03 | 80.46 | 80.12 | 58.26 |
-| Gradient Boosting | 79.31 | 78.93 | 76.01 | 77.02 | 51.32 |
-| Extra Trees | 78.16 | 78.10 | 77.01 | 77.02 | 51.32 |
-| Random Forest | 73.56 | 78.10 | 77.01 | 77.02 | 51.32 |
-| Hist Gradient Boosting | 73.56 | 76.66 | 75.36 | 75.61 | 50.76 |
+| **Bagging** | **80.46** | 80.03 | 80.46 | 79.99 | 58.26 |
+| Gradient Boosting | 79.31 | 77.74 | 79.31 | 78.33 | 55.14 |
+| Random Forest | 73.56 | 72.46 | 73.56 | 72.58 | 49.31 |
+| Hist Gradient Boosting | 73.56 | 72.47 | 73.56 | 72.97 | 51.94 |
+| Decision Tree | 73.56 | 73.60 | 73.56 | 73.12 | 56.74 |
+| Extra Trees | 64.37 | 62.65 | 64.37 | 63.45 | 44.24 |
+
+The majority-class baseline on this split is **46.0%** (40 of the 87 held-out scenarios are labelled PRIORITY), so 80.46% is a real gain over guessing the most common scheduler — but the 58.26% balanced accuracy shows how much of that gain rests on the two large classes. Notice that Extra Trees, often strong on tabular data, is the weakest of the six here: 432 rows is small, and the label is a deterministic function of a handful of distance and workload features rather than a broad statistical signal.
 
 **Tuned Bagging, group-aware 5-fold CV** (`ml/results/paper_results_summary.csv`):
 
@@ -133,6 +136,7 @@ python visualize_results.py  # writes ml/results/
 
 ## Status and known gaps
 
+- **The six-model comparison table came from an exploration notebook** (stratified 80/20 split), not from `ml/train_model.py`, which trains the tuned Bagging model only. That notebook is not committed here, so those rows are the one set of numbers in this README that cannot be regenerated from the repository; the Bagging group-aware CV figures at the top of this section can.
 - **The trained model is not wired back into the simulator.** `AIResourceOrchestrator` exposes a `RANDOM_FOREST` case, but `randomForest()` delegates to the default orchestrator; `RandomForestPredictor` is an empty placeholder. Everything up to "predict which policy wins" is measured offline in Python, not used online during simulation.
 - **Results are in-distribution.** All 432 scenarios come from the same simulator configuration family; nothing here has been validated on a real edge deployment.
 - **Hyperparameters and seeds are fixed** (`random_state=42`), and the search ran with 40 sampled configurations — good enough to compare models, not enough to claim optimality.
