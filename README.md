@@ -23,7 +23,7 @@ AlgorithmEvaluator ──► min-max normalise the 4 metrics per scenario,
         │              weighted score (0.40 success, 0.25 makespan,
         │              0.20 energy, 0.15 delay) ──► label = best policy
         ▼
-FeatureExtractor ──► 24-value FeatureVector (workload, resource, infrastructure,
+FeatureExtractor ──► 28-field FeatureVector (workload, resource, infrastructure,
         │              distance), plus weighted-distance terms
         ▼
 AdaptiveDatasetBuilder ──► adaptive_dataset.csv   (432 scenario observations)
@@ -71,7 +71,7 @@ Full write-up: *Edge-AI Based Resource Management System for IoT Applications* (
 | Observations | 432 (216 EDGE_ONLY + 216 EDGE_AND_CLOUD, CLOUD_ONLY excluded) |
 | Edge devices per scenario | 10, 20, …, 90 |
 | Label | `bestScheduler` — FCFS 16, MIN_MIN 176, PRIORITY 200, ROUND_ROBIN 40 |
-| Features | 24 raw scenario features + weighted-distance terms; `edgeNodeCount`, `cloudNodeCount`, `edgeToCloudRatio` are constant and dropped during training |
+| Features | 28 fields (27 numeric + the `architecture` label); `edgeNodeCount`, `cloudNodeCount`, `edgeToCloudRatio` are constant in this configuration and dropped during training, leaving 24 numeric inputs |
 
 `ml/train_model.py` one-hot encodes `architecture` and derives four ratio features (`compute_per_task`, `ram_per_task`, `storage_per_task`, `mips_per_edge_device`), giving 30 model inputs.
 
@@ -80,7 +80,7 @@ Full write-up: *Edge-AI Based Resource Management System for IoT Applications* (
 ```
 PureEdgeSim/com/mechalikh/pureedgesim/
 ├── ai/
-│   ├── FeatureVector.java             24 scenario features
+│   ├── FeatureVector.java             28 scenario fields (27 numeric + architecture)
 │   ├── FeatureExtractor.java          builds a FeatureVector from live simulation state
 │   ├── ScenarioMetrics.java           makespan, average delay, energy, success rate
 │   ├── SimulationMetricsCollector.java  reads metrics from the finished simulation
